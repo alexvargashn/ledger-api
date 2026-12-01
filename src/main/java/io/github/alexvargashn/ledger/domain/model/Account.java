@@ -7,19 +7,19 @@ import java.util.UUID;
 
 public record Account(
         UUID id,
-        String owner_name,
+        String ownerName,
         String currency,
         BigDecimal balance,
         long version,
-        Instant created_at,
-        Instant updated_at
+        Instant createdAt,
+        Instant updatedAt
 ) {
 
     public Account {
         Objects.requireNonNull(id, "Account ID cannot be null");
-        Objects.requireNonNull(owner_name, "Account owner name cannot be null");
+        Objects.requireNonNull(ownerName, "Account owner name cannot be null");
 
-        if(owner_name.isBlank()) {
+        if(ownerName.isBlank()) {
             throw new IllegalArgumentException("Account owner name cannot be null or blank");
         }
 

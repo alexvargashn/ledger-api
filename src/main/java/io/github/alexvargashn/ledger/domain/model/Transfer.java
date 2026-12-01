@@ -2,31 +2,30 @@ package io.github.alexvargashn.ledger.domain.model;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.List;
 import java.util.Objects;import java.util.UUID;
 
 public record Transfer(
         UUID id,
-        UUID from_account_id,
-        UUID to_account_id,
+        UUID fromAccountId,
+        UUID toAccountId,
         BigDecimal amount,
         String currency,
         Status status,
-        String failure_reason,
-        Instant created_at,
-        Instant updated_at
+        String failureReason,
+        Instant createdAt,
+        Instant updatedAt
 ) {
     public Transfer {
         Objects.requireNonNull(id, "Transfer ID cannot be null");
-        Objects.requireNonNull(to_account_id, "Transfer To account ID cannot be null");
-        Objects.requireNonNull(from_account_id, "Transfer From account ID cannot be null");
+        Objects.requireNonNull(toAccountId, "Transfer To account ID cannot be null");
+        Objects.requireNonNull(fromAccountId, "Transfer From account ID cannot be null");
         Objects.requireNonNull(status, "Transfer status cannot be null");
 
         if( amount == null || amount.compareTo(BigDecimal.ZERO) <= 0 ) {
             throw new IllegalArgumentException("Transfer amount must be greater than zero");
         }
 
-        if(from_account_id.equals(to_account_id)) {
+        if(fromAccountId.equals(toAccountId)) {
             throw new IllegalArgumentException("Transfer From account ID cannot be the same as To Account");
         }
 
@@ -34,7 +33,7 @@ public record Transfer(
             throw new IllegalArgumentException("Invalid currency code");
         }
 
-        if (status == Status.FAILED && (failure_reason == null || failure_reason.isBlank())) {
+        if (status == Status.FAILED && (failureReason == null || failureReason.isBlank())) {
             throw new IllegalArgumentException("Transfer status cannot be null or blank");
         }
 

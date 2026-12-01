@@ -8,15 +8,15 @@ import java.util.UUID;
 
 public record IdempotencyKey(
         UUID key,
-        String request_hash,
-        String status,
-        UUID response_code,
-        String response_body,
-        UUID transfer_id,
-        Instant created_at
+        String requestHash,
+        Status status,
+        UUID responseCode,
+        String responseBody,
+        UUID transferId,
+        Instant createdAt
 ) {
     public IdempotencyKey {
         Objects.requireNonNull(key, "key cannot be null");
-        Objects.requireNonNull(request_hash, "request_hash cannot be null");
+        Objects.requireNonNull(requestHash, "request_hash cannot be null");
     }
 }
