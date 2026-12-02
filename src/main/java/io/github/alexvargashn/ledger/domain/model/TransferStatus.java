@@ -1,8 +1,8 @@
 package io.github.alexvargashn.ledger.domain.model;
 
-public enum Status {
+public enum TransferStatus {
+    CREATED,
     PENDING,
     COMPLETED,
-    FAILED,
-    CANCELED
+    FAILED
 }

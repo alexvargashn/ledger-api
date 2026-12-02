@@ -32,7 +32,7 @@ public record Account(
         }
 
         if(version < 0) {
-            throw new IllegalArgumentException("Account version must be positive");
+            throw new IllegalArgumentException("Account version cannot be negative");
         }
     }
 }
