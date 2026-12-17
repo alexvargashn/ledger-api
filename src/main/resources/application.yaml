@@ -1,6 +1,13 @@
 spring:
   application:
     name: ledger-api
+  flyway:
+    default-schema: infra
+    schemas: infra, ledger, audit
+    create-schemas: true
   jpa:
     hibernate:
       ddl-auto: validate
+    properties:
+      hibernate:
+        default-schema: ledger
